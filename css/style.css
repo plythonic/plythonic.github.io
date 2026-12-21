@@ -300,7 +300,8 @@ h2 {
   transition: all 0.3s ease;
 }
 
-.feat:hover .ico {
+.feat:hover .ico,
+.step:hover .ico {
   transform: scale(1.05);
   box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25);
 }
@@ -341,27 +342,6 @@ h2 {
   transform: translateY(-4px);
   box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
   border-color: rgba(59, 130, 246, 0.35);
-}
-
-.step .num {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(66, 135, 245, .2) 0%, rgba(66, 135, 245, .1) 100%);
-  border: 1px solid rgba(66, 135, 245, .45);
-  color: var(--blue2);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 14px;
-  margin-bottom: 22px;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
-  transition: all 0.3s ease;
-}
-
-.step:hover .num {
-  transform: scale(1.1);
-  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
 }
 
 .step h3 {
