@@ -6,9 +6,9 @@ const LOC = { tr: 'tr-TR', en: 'en-US' };
 const T = {
   "Three steps from your idea to something that runs. You don’t need technical knowledge, a short description of what you have in mind is enough to begin.": ["Fikrinizden çalışan bir projeye üç adım. Teknik bilgi gerekmiyor, başlamak için aklınızdakini kısaca anlatmanız yeterli.", "Three steps from your idea to something that runs. You don’t need technical knowledge, a short description of what you have in mind is enough to begin."],
   "I’m Plythonic, a developer. I like tools that are simple to set up and easy to use. Whether you need a single command or a whole bot, we can start from what your community actually needs.": ["Ben Plythonic, geliştiriciyim. Kurulumu ve kullanımı kolay araçları seviyorum. İster tek bir komut ister komple bir bot olsun, topluluğunuzun gerçekten neye ihtiyacı olduğundan başlayabiliriz.", "I’m Plythonic, a developer. I like tools that are simple to set up and easy to use. Whether you need a single command or a whole bot, we can start from what your community actually needs."],
-  "I’m a developer working on Discord bots and websites. I build tools that keep servers organised and pages that are easy to use. From slash and prefix commands to moderation, ticket and automation systems, I shape each bot around what your community needs. On the web side, I make landing pages and project sites that open fast and fit any screen. If something in your existing code is broken or you need a new command, I can help with that too.": ["Discord botları ve web siteleri üzerine çalışan bir geliştiriciyim. Sunucuları düzenli tutan araçlar ve kullanımı kolay sayfalar hazırlıyorum. Slash ve prefix komutlarından moderasyon, ticket ve otomasyon sistemlerine kadar her botu topluluğunuzun ihtiyacına göre şekillendiriyorum. Web tarafında hızlı açılan, her ekrana uyan tanıtım ve proje sayfaları yapıyorum. Mevcut kodunuzda bir şey bozulduysa veya yeni bir komut gerekiyorsa bunda da yardımcı olabilirim.", "I’m a developer working on Discord bots and websites. I build tools that keep servers organised and pages that are easy to use. From slash and prefix commands to moderation, ticket and automation systems, I shape each bot around what your community needs. On the web side, I make landing pages and project sites that open fast and fit any screen. If something in your existing code is broken or you need a new command, I can help with that too."],
+  "I’m a developer working on Discord bots and websites. I build bots around what your community needs and pages that open fast on any screen.": ["Discord botları ve web siteleri geliştiriyorum. Topluluğunuzun ihtiyacına göre botlar ve her ekranda hızlı açılan sayfalar hazırlıyorum.", "I’m a developer working on Discord bots and websites. I build bots around what your community needs and pages that open fast on any screen."],
   "Developer of Discord bots and websites.": ["Discord botu ve web sitesi geliştiricisi.", "Developer of Discord bots and websites."],
-  "What I build": ["Neler yapıyorum", "What I build"],
+  "What I Build": ["Neler Yapıyorum", "What I Build"],
   "Features": ["Özellikler", "Features"],
   "Skills": ["Yetenekler", "Skills"],
   "Setup": ["Süreç", "Setup"],
@@ -17,7 +17,7 @@ const T = {
   "Today": ["Bugün", "Today"],
   "GitHub": ["GitHub", "GitHub"],
   "Discord Server": ["Discord sunucusu", "Discord Server"],
-  "Contact me": ["Bana yaz", "Contact me"],
+  "Contact Me": ["Bana Yaz", "Contact Me"],
   "What I Work With": ["Neler yapıyorum", "What I Work With"],
   "Discord bots, websites and the small tools around them.": ["Discord botları, web siteleri ve bunlara ait küçük araçlar.", "Discord bots, websites and the small tools around them."],
   "About Me": ["Hakkımda", "About Me"],
@@ -65,7 +65,7 @@ const T = {
   "Website": ["Web sitesi", "Website"],
   "Have A Project In Mind?": ["Aklınızda Bir Proje Mi Var?", "Have A Project In Mind?"],
   "Send me a message on Discord and tell me about it.": ["Discord’dan yazıp anlatın.", "Send me a message on Discord and tell me about it."],
-  "How it works": ["Nasıl ilerliyor", "How it works"],
+  "How It Works": ["Nasıl İlerliyor", "How It Works"],
   "Developer of Discord bots and websites.": ["Discord botu ve web sitesi geliştiricisi.", "Developer of Discord bots and websites."]
 };
 
