@@ -1,35 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plythonic</title>
-  <meta name="description" content="Plythonic, developer of Discord bots.">
+  <title>Plythonic - Developer</title>
+  <meta name="description" content="Plythonic, developer of Discord bots and websites.">
   <meta name="theme-color" content="#4287f5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=30">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=50">
+  <style>
+    section { padding: 72px 0; }
+    .hero { padding: 72px 0 24px; }
+    .hero h1 { font-family: 'Space Grotesk', Inter, sans-serif; font-size: clamp(48px, 8vw, 88px); margin-bottom: 16px; }
+    .hero .lead { margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-frame { height: 380px; box-shadow: 0 30px 90px -30px rgba(59,130,246,.55); }
+    .hero-frame img { width: 100%; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
+    .sec-head { margin-bottom: 36px; }
+    @media (max-width: 980px) { .hero-frame { height: 280px; } }
+  </style>
 </head>
+
 <body>
+
+  <header>
+    <nav class="top">
+      <div class="wrap">
+        <a href="./" class="logo" id="headerLogo"><span class="logo-mark"><img src="plythonic.png" alt="Plythonic logo" width="34" height="34"></span><span class="logo-text">Plythonic</span></a>
+        <div class="nav-cta" id="navCta">
+          <a href="https://github.com/plythonic" class="lang-sel">GitHub</a>
+          <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-btn" id="langBtn">
+              <span id="currentLang">EN</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 4.5l3 3 3-3"/>
+              </svg>
+            </button>
+            <div class="lang-menu" id="langMenu">
+              <button class="lang-option" data-lang="en">EN<svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+              <button class="lang-option" data-lang="tr">TR<svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+            </div>
+          </div>
+          <a href="support/" class="btn btn-primary sm">Contact me</a>
+          
+        </div>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
   <main>
-    <aside>
-      <img src="plythonic.png" alt="Plythonic">
-      <h1>Plythonic</h1>
-      <p class="muted">Developer</p>
-      <a href="support/" class="btn blue">Message me on Discord</a>
-      <a href="https://github.com/plythonic" class="btn">GitHub</a>
-    </aside>
-    <div>
-      <p class="about">I build Discord bots and the websites that go with them.</p>
-      <h2>What I do</h2>
-      <ul>
-        <li><h3>Discord bots</h3><p>Moderation, tickets, welcome messages and custom commands.</p></li>
-        <li><h3>Websites</h3><p>Simple, fast pages that work well on phones too.</p></li>
-        <li><h3>Help</h3><p>If something breaks or you have an idea, write to me on Discord.</p></li>
-      </ul>
-      <footer>© 2026 Plythonic</footer>
-    </div>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Plythonic</h1>
+          <p class="lead">Developer of Discord bots and websites.</p>
+          <div class="hero-btns">
+            <a href="support/" class="btn btn-primary">Contact me</a>
+            <a href="#features" class="btn btn-dark">What I build</a>
+          </div>
+        </div>
+        <div class="hero-frame"><img src="plythonic.png" alt="Plythonic"></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>I Build Things For Discord And The Web</h2>
+          <p class="lead">I’m Plythonic, a developer. I like tools that are simple to set up and easy to use.</p>
+        </div>
+        <div class="feat-grid">
+          <div class="feat reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8" />
+                <path d="m16 16 6-6" />
+                <path d="m8 8 6-6" />
+                <path d="m9 7 8 8" />
+                <path d="m21 11-8-8" />
+              </svg></div>
+            <h3>Discord Bots</h3>
+            <p>Custom bots with slash and prefix commands, built around what your server needs.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                <line x1="9" y1="9" x2="9.01" y2="9" />
+                <line x1="15" y1="9" x2="15.01" y2="9" />
+              </svg></div>
+            <h3>Moderation Systems</h3>
+            <p>Ban, mute, timeout and log tools that keep your staff’s work clear.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg></div>
+            <h3>Automation</h3>
+            <p>Welcome messages, auto roles and other repeated jobs handled by a bot.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.7100" />
+              </svg></div>
+            <h3>Websites</h3>
+            <p>Landing pages and project sites that open fast and fit any screen.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 3v6c0 4.500-3.300 8-8 9-4.700-1-8-4.500-8-9V6l8-3z" />
+                <path d="M8.500 12l2.500 2.5 4.500-5" />
+              </svg></div>
+            <h3>Fixes And Updates</h3>
+            <p>Something broke or you need a new command? I can look at your existing code.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />
+              </svg></div>
+            <h3>Ticket Systems</h3>
+            <p>Support panels with categories, logs and transcripts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <h2>How A Project Goes</h2>
+          <p class="lead">Three steps from your idea to something that runs.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="num">1</div>
+            <h3>Tell Me Your Idea</h3>
+            <p>Write to me on Discord and describe what you want to build.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">2</div>
+            <h3>I Build It</h3>
+            <p>We agree on the features, then I build them and show you the progress.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">3</div>
+            <h3>Test And Launch</h3>
+            <p>You try it, I fix what needs fixing and we put it online.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-box reveal">
+          <h2>Have A Project In Mind?</h2>
+          <p class="lead">Send me a message on Discord and tell me about it.</p>
+          <div class="hero-btns">
+            <a href="support/" class="btn btn-primary">Contact me <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg></a>
+            <a href="#how" class="btn btn-dark">How it works</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a href="#" class="logo"><span class="logo-mark"><img src="plythonic.png" alt="Plythonic logo" width="34" height="34"></span><span class="logo-text">Plythonic</span></a>
+          <p>Developer of Discord bots and websites.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">Setup</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="support/">Discord Server</a></li>
+            <li><a href="https://github.com/plythonic">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy"><span>© 2026 Plythonic</span><span>discord.gg/W6edJZysRR</span></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  </button>
+  <script src="js/language.js?v=50"></script>
+  <script src="js/main.js?v=50"></script>
 </body>
+
 </html>
