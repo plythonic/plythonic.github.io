@@ -30,11 +30,6 @@ html {
 
 body {
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 75% 100% at 0% 0%, rgba(59, 130, 246, .34) 0%, rgba(59, 130, 246, .14) 40%, transparent 78%),
-    radial-gradient(ellipse 70% 520px at 50% 0%, rgba(37, 70, 160, .2), transparent 75%);
-  background-size: 100% 1100px, auto;
-  background-repeat: no-repeat;
   color: var(--text);
   font-family: var(--sans);
   line-height: 1.6;
@@ -764,7 +759,6 @@ section {
 
 .hero-frame {
   height: 380px;
-  box-shadow: 0 30px 90px -30px rgba(59,130,246,.55);
 }
 
 .hero-frame img {
