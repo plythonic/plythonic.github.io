@@ -738,7 +738,10 @@ section {
 }
 
 .hero-frame {
-  height: 380px;
+  height: 300px;
+  min-height: 0;
+  max-width: 440px;
+  justify-self: end;
 }
 
 .hero-frame img {
@@ -754,7 +757,9 @@ section {
 
 @media (max-width: 980px) {
   .hero-frame {
-    height: 280px;
+    height: 220px;
+    min-height: 0;
+    justify-self: start;
   }
 }
 
