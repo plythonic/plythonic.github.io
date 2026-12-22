@@ -98,3 +98,11 @@ if (toTopBtn) {
   toggleToTop();
   toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const light = root.dataset.theme !== 'light';
+  if (light) root.dataset.theme = 'light';
+  else delete root.dataset.theme;
+  try { localStorage.setItem('plython-theme', light ? 'light' : 'dark'); } catch (e) { }
+});
