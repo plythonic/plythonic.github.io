@@ -948,3 +948,8 @@ footer .lang-btn{border-radius:999px;border-color:var(--line2)}
 .logo-mark.dev-ico{display:grid;place-items:center;color:#60a5fa;border-color:rgba(59,130,246,.45);background:rgba(59,130,246,.12)}
 .foot-grid{grid-template-columns:1.8fr 1fr 1fr 1fr;gap:32px}
 @media (max-width:640px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:8px}.foot-grid h4{font-size:12px}.foot-grid li a,.foot-grid p{font-size:11px}}
+
+/* v96: scroll-to-top button, same look as the floating nav */
+.to-top{width:48px;height:48px;border-radius:50%;background:rgba(18,20,27,.85);backdrop-filter:blur(14px);border:1px solid rgba(59,130,246,.5);color:#93BBFB;box-shadow:0 0 0 6px rgba(59,130,246,.07),0 0 28px rgba(59,130,246,.35)}
+.to-top:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media (max-width:720px){.to-top{width:40px;height:40px;border-radius:50%}}
