@@ -975,3 +975,27 @@ footer .lang-btn{border-radius:999px;border-color:var(--line2)}
 :root[data-theme="light"] .foot-grid li a:hover{color:#1d4ed8}
 :root[data-theme="light"] .cta-box{background:radial-gradient(520px 260px at 50% 0,rgba(59,130,246,.18),transparent 70%),#fff;box-shadow:0 12px 32px rgba(15,23,42,.08)}
 :root[data-theme="light"] .feat{box-shadow:0 6px 20px rgba(15,23,42,.06)}
+@media (max-width:640px){
+ .lead,.hero p.lead,.sec-head .lead{font-size:15px}
+ h2{font-size:26px}
+ .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .feat-grid .feat:nth-child(n){padding:16px 14px;border-radius:16px;overflow-wrap:break-word}
+ .feat-grid .feat:nth-child(n) .ico{width:40px;height:40px;border-radius:12px}
+ .feat .ico svg{width:20px;height:20px}
+ .feat h3{font-size:15px;line-height:1.25;margin-top:14px}
+ .feat p{font-size:13px;line-height:1.55}
+ .steps{grid-template-columns:1fr;gap:22px}
+ .steps::before{display:none}
+ .steps .step{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-content:start;padding:0;text-align:left}
+ .steps .step .ico{grid-row:span 2;width:46px;height:46px;margin:0}
+ .steps .step .ico svg{width:20px;height:20px}
+ .step h3{font-size:16px;margin-bottom:4px}
+ .step p{font-size:13.5px}
+ .foot-grid{grid-template-columns:repeat(3,1fr);gap:24px 10px;text-align:left}
+ .foot-grid>div:first-child{grid-column:1/-1}
+ .foot-grid h4{font-size:14px}
+ .foot-grid li a,.foot-grid p{font-size:13px}
+ .foot-grid li a{padding:4px 0}
+ .copy{font-size:12px}
+}
+@media (max-width:359px){.nav nav a:not(.btn){display:none}}
