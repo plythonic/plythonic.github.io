@@ -4,6 +4,9 @@ const IDX = { tr: 0, en: 1 };
 const LOC = { tr: 'tr-TR', en: 'en-US' };
 
 const T = {
+  "Developer": ["Geliştirici", "Developer"],
+  "Have an idea? Write to me on Discord and let’s build it together.": ["Bir fikriniz mi var? Discord’dan yazın, birlikte geliştirelim.", "Have an idea? Write to me on Discord and let’s build it together."],
+  "All rights reserved.": ["Tüm hakları saklıdır.", "All rights reserved."],
   "Three steps from your idea to something that runs. You don’t need technical knowledge, a short description of what you have in mind is enough to begin.": ["Fikrinizden çalışan bir projeye üç adım. Teknik bilgi gerekmiyor, başlamak için aklınızdakini kısaca anlatmanız yeterli.", "Three steps from your idea to something that runs. You don’t need technical knowledge, a short description of what you have in mind is enough to begin."],
   "I’m Plythonic, a developer. I like tools that are simple to set up and easy to use. Whether you need a single command or a whole bot, we can start from what your community actually needs.": ["Ben Plythonic, geliştiriciyim. Kurulumu ve kullanımı kolay araçları seviyorum. İster tek bir komut ister komple bir bot olsun, topluluğunuzun gerçekten neye ihtiyacı olduğundan başlayabiliriz.", "I’m Plythonic, a developer. I like tools that are simple to set up and easy to use. Whether you need a single command or a whole bot, we can start from what your community actually needs."],
   "I’m a developer working on Discord bots and websites. I build bots around what your community needs and pages that open fast on any screen.": ["Discord botları ve web siteleri geliştiriyorum. Topluluğunuzun ihtiyacına göre botlar ve her ekranda hızlı açılan sayfalar hazırlıyorum.", "I’m a developer working on Discord bots and websites. I build bots around what your community needs and pages that open fast on any screen."],
