@@ -4,6 +4,7 @@ const IDX = { tr: 0, en: 1 };
 const LOC = { tr: 'tr-TR', en: 'en-US' };
 
 const T = {
+  "Server": ["Sunucu", "Server"],
   "Developer": ["Geliştirici", "Developer"],
   "Have an idea? Write to me on Discord and let’s build it together.": ["Bir fikriniz mi var? Discord’dan yazın, birlikte geliştirelim.", "Have an idea? Write to me on Discord and let’s build it together."],
   "All rights reserved.": ["Tüm hakları saklıdır.", "All rights reserved."],
