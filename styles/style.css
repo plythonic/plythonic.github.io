@@ -830,7 +830,6 @@ footer .lang-menu {
   transform: translateY(8px);
 }
 
-/* v85 */
 .wrap{width:min(1080px,92%)}
 html{scroll-padding-top:90px}
 a:focus-visible,button:focus-visible{outline:2px solid #93BBFB;outline-offset:3px}
@@ -878,19 +877,16 @@ footer{margin-top:0}
 .feat:last-child{grid-column:1/-1;text-align:center}
 .feat:last-child .ico{margin-inline:auto}
 .sec-head.center .lead{margin-inline:auto}
-/* 6 equal tall cards */
 .feat-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr}
 .feat-grid .feat:nth-child(n){grid-column:auto;min-height:300px;text-align:left;display:block;background:var(--panel)}
 .feat-grid .feat:nth-child(n) .ico{margin:0 0 20px}
 @media (max-width:640px){.feat-grid .feat:nth-child(n){min-height:210px}.feat-grid .feat:nth-child(n) .ico{margin-bottom:10px}}
 
-/* v89 polish */
 :root{--muted:#a4a8b3}
 .hero{padding-bottom:72px}
 .dev .hero-frame{animation:float 6s ease-in-out infinite;box-shadow:0 0 0 12px rgba(59,130,246,.07),0 0 0 28px rgba(59,130,246,.035),0 0 70px rgba(59,130,246,.4)}
 .hero-grid{gap:34px}
 @keyframes float{50%{transform:translateY(-8px)}}
-/* cards: icon on top, text anchored to the bottom */
 .feat-grid{gap:16px}
 .feat-grid .feat:nth-child(n){display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden;border-color:var(--line);background:radial-gradient(260px circle at 50% -20%,rgba(59,130,246,.2),transparent 70%),var(--panel)}
 .feat-grid .feat:nth-child(n)::before{content:"";position:absolute;top:0;left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,#60a5fa,transparent)}
@@ -898,7 +894,6 @@ footer{margin-top:0}
 .feat-grid .feat:nth-child(n) .ico{width:52px;height:52px;border-radius:14px;margin:0 0 auto}
 .feat .ico svg{width:24px;height:24px}
 .feat h3{margin-top:28px}
-/* steps: a timeline instead of more boxes */
 .steps{position:relative}
 .steps::before{content:"";position:absolute;top:26px;left:16.6%;right:16.6%;height:1px;background:linear-gradient(90deg,var(--blue),rgba(59,130,246,.25),var(--blue))}
 .steps .step{background:none;border:0;box-shadow:none;padding:0 12px;text-align:center;position:relative}
@@ -915,7 +910,6 @@ footer{margin-top:0}
  .steps .step .ico{width:38px;height:38px;margin-bottom:10px}
 }
 
-/* v90: tighter cards, new footer */
 .feat-grid .feat:nth-child(n){min-height:0;padding:24px}
 .feat-grid .feat:nth-child(n) .ico{width:46px;height:46px;margin:0}
 .feat h3{margin-top:18px}
@@ -949,7 +943,6 @@ footer .lang-btn{border-radius:999px;border-color:var(--line2)}
 .foot-grid{grid-template-columns:1.8fr 1fr 1fr 1fr;gap:32px}
 @media (max-width:640px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:8px}.foot-grid h4{font-size:12px}.foot-grid li a,.foot-grid p{font-size:11px}}
 
-/* v96: scroll-to-top button, same look as the floating nav */
 .to-top{width:48px;height:48px;border-radius:50%;background:rgba(18,20,27,.85);backdrop-filter:blur(14px);border:1px solid rgba(59,130,246,.5);color:#93BBFB;box-shadow:0 0 0 6px rgba(59,130,246,.07),0 0 28px rgba(59,130,246,.35)}
 .to-top:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
 @media (max-width:720px){.to-top{width:40px;height:40px;border-radius:50%}}
