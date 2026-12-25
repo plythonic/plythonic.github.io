@@ -1045,7 +1045,6 @@ footer .lang-btn{border-radius:999px;border-color:var(--line2)}
 @media (max-width:640px){.helper{left:10px}.helper-ghost{width:44px;height:55px}.helper-bubble{max-width:200px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.helper-ghost{animation:none}}
 
-.pet.on .pet-body{pointer-events:auto;cursor:grab;touch-action:none}
 .g-happy{fill:none;stroke:#0b1b45;stroke-width:4;stroke-linecap:round}
 .g-o,.g-smile{fill:#0b1b45}
 .g-happy,.g-o,.g-smile{opacity:0;transition:opacity .15s}
