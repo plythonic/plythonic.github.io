@@ -1044,3 +1044,25 @@ footer .lang-btn{border-radius:999px;border-color:var(--line2)}
 .helper-ghost svg{width:100%;height:100%;overflow:visible}
 @media (max-width:640px){.helper{left:10px}.helper-ghost{width:44px;height:55px}.helper-bubble{max-width:200px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.helper-ghost{animation:none}}
+
+.pet.on .pet-body{pointer-events:auto;cursor:grab;touch-action:none}
+.g-happy{fill:none;stroke:#0b1b45;stroke-width:4;stroke-linecap:round}
+.g-o,.g-smile{fill:#0b1b45}
+.g-happy,.g-o,.g-smile{opacity:0;transition:opacity .15s}
+.g-eyes{transform-box:fill-box;transform-origin:center;transition:transform .2s,opacity .15s}
+.curious .g-eyes{transform:scale(1.15,1.3)}
+.curious .g-o{opacity:1}
+.merged .g-eyes{opacity:0}
+.merged .g-happy,.merged .g-smile,.bye .g-smile{opacity:1}
+.bye .g-eyes{transform:scaleY(.35)}
+.pet.merged,.helper-ghost.merged{filter:drop-shadow(0 0 8px #bfdbfe) drop-shadow(0 0 24px #3b82f6)}
+.helper-ghost{transition:opacity .25s}
+.helper-ghost.merged{opacity:0;pointer-events:none}
+.pet.on.merged{opacity:1}
+.fx-glow,.fx-ring,.fx-spark{position:fixed;left:0;top:0;pointer-events:none;z-index:2147482999}
+.fx-glow{width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(191,219,254,.75),rgba(59,130,246,.4) 35%,transparent 70%);animation:fx-pulse .8s ease-in-out infinite alternate}
+.fx-ring{width:110px;height:110px;border-radius:50%;border:3px solid #60a5fa;box-shadow:0 0 18px #3b82f6,inset 0 0 18px #bfdbfe}
+.fx-spark{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px 2px currentColor}
+.fx-ghost{width:14px;height:18px;border-radius:7px 7px 2px 2px}
+@keyframes fx-pulse{from{scale:.85;opacity:.7}to{scale:1.15;opacity:1}}
+@media (prefers-reduced-motion:reduce){.fx-glow{animation:none}}
