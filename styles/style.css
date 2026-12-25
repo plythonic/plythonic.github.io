@@ -1002,3 +1002,29 @@ footer .lang-btn{border-radius:999px;border-color:var(--line2)}
 
 .theme-switch *,.theme-switch *::before,.theme-switch *::after{transition:none!important}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+.has-cursor,.has-cursor *{cursor:none!important}
+.cur,.cur-lock,.cur-trail,.cur-wave,.cur-glyph{position:fixed;left:0;top:0;pointer-events:none;opacity:0}
+.cur-trail{width:100%;height:100%;z-index:2147483644}
+.cur-lock{z-index:2147483645;filter:drop-shadow(0 0 5px #3b82f6)}
+.cur-wave,.cur-glyph{z-index:2147483646}
+.cur{z-index:2147483647;view-transition-name:cur-arrow}
+.cur-on .cur,.cur-on .cur-lock,.cur-on .cur-trail{opacity:1}
+.cur svg{display:block;margin:-3px 0 0 -3px;transform-origin:3px 3px;overflow:visible;filter:drop-shadow(0 0 4px #60a5fa) drop-shadow(0 0 12px rgba(59,130,246,.9));transition:scale .15s}
+.cur .f1{fill:#dbeafe}
+.cur .f2{fill:#2563eb}
+.cur .edge{fill:none;stroke:#fff;stroke-width:1.4;stroke-linejoin:round}
+.cur-link .cur .f1{fill:#fff}
+.cur-link .cur .f2{fill:#0b1b45}
+.cur-down .cur svg{scale:.8}
+.cur-lock i{position:absolute;width:11px;height:11px;border:0 solid #60a5fa}
+.cur-lock i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px;border-top-left-radius:7px}
+.cur-lock i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0;border-top-right-radius:7px}
+.cur-lock i:nth-child(3){right:0;bottom:0;border-width:0 2px 2px 0;border-bottom-right-radius:7px}
+.cur-lock i:nth-child(4){left:0;bottom:0;border-width:0 0 2px 2px;border-bottom-left-radius:7px}
+.cur-wave{width:60px;height:60px;margin:-30px 0 0 -30px;box-sizing:border-box;border:2px solid #60a5fa;border-radius:50%;box-shadow:0 0 18px #3b82f6,inset 0 0 18px #3b82f6}
+.cur-glyph{font:800 15px/1 ui-monospace,Consolas,monospace;color:#93c5fd;text-shadow:0 0 8px #3b82f6}
+:root[data-theme="light"] .cur-glyph{color:#1d4ed8}
+::view-transition-group(cur-arrow){animation:none}
+::view-transition-old(cur-arrow){display:none}
+::view-transition-new(cur-arrow){animation:none}
