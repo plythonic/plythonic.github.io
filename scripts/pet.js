@@ -14,6 +14,75 @@
   let x = innerWidth * .75, y = innerHeight * .6;
   let vx = 0, vy = 0, tx = x, ty = y, mx = -999, my = -999, lean = 0, frame = 0;
 
+  let phase = 'free', since = 0, cool = 0, ox = 0, oy = 0;
+
+  const emit = name => document.dispatchEvent(new CustomEvent('ghost', { detail: name }));
+
+  const mood = (buddy, name) => {
+    [pet, buddy].forEach(el => {
+      el.classList.toggle('curious', name === 'pull');
+      el.classList.toggle('merged', name === 'merge');
+    });
+  };
+
+  const meet = now => {
+    const buddy = document.querySelector('.helper-ghost');
+    if (!buddy) return 1;
+    const r = buddy.getBoundingClientRect();
+    const hx = r.left + r.width / 2 - ox, hy = r.top + r.height / 2 - oy;
+    const gap = Math.hypot(x - hx - ox, y - hy - oy);
+    let gx = 0, gy = 0, size = 1;
+
+    if (phase === 'free' && now > cool && gap < 180) {
+      phase = 'pull';
+      mood(buddy, phase);
+      emit(phase);
+    }
+    if (phase === 'pull') {
+      const cx = (x + hx + ox) / 2, cy = (y + hy + oy) / 2;
+      x += (cx - x) * .05;
+      y += (cy - y) * .05;
+      gx = cx - hx;
+      gy = cy - hy;
+      vx = vy = 0;
+      if (gap < 12) {
+        phase = 'merge';
+        since = now;
+        mood(buddy, phase);
+        emit(phase);
+      }
+    } else if (phase === 'merge') {
+      gx = x - hx;
+      gy = y - hy;
+      vx = vy = 0;
+      size = 1.25 + Math.sin((now - since) / 90) * .08;
+      if (now - since > 1600) {
+        phase = 'free';
+        cool = now + 8000;
+        vx = 6;
+        vy = -5;
+        aim();
+        mood(buddy, phase);
+        emit('split');
+      }
+    }
+
+    ox += (gx - ox) * (phase === 'free' ? .06 : .12);
+    oy += (gy - oy) * (phase === 'free' ? .06 : .12);
+    buddy.style.translate = `${ox}px ${oy}px`;
+    buddy.style.scale = size;
+    return size;
+  };
+
+  const release = () => {
+    const buddy = document.querySelector('.helper-ghost');
+    phase = 'free';
+    ox = oy = 0;
+    if (!buddy) return;
+    mood(buddy, phase);
+    buddy.style.translate = buddy.style.scale = '';
+  };
+
   const aim = () => {
     tx = 60 + Math.random() * Math.max(1, innerWidth - 120);
     ty = 100 + Math.random() * Math.max(1, innerHeight - 200);
@@ -29,7 +98,7 @@
     vy += dy / dist * push;
 
     const ex = x - mx, ey = y - my, near = Math.hypot(ex, ey) || 1;
-    if (near < 140) {
+    if (near < 140 && phase === 'free') {
       vx += ex / near * .35;
       vy += ey / near * .35;
     }
@@ -39,10 +108,12 @@
     x = Math.max(45, Math.min(innerWidth - 45, x + vx));
     y = Math.max(65, Math.min(innerHeight - 65, y + vy));
 
+    const size = meet(now);
+
     lean += (Math.max(-30, Math.min(30, vx * 18)) - lean) * .05;
     pet.style.translate = `${x}px ${y + pulse * 6}px`;
     pet.style.rotate = `${lean}deg`;
-    bell.style.transform = `scale(${1 - pulse * .025}, ${1 + pulse * .03})`;
+    bell.style.transform = `scale(${size * (1 - pulse * .025)}, ${size * (1 + pulse * .03)})`;
 
     const a = Math.sin(t * 4) * 5;
     const b = Math.sin(t * 4 - 1.4) * 9;
@@ -57,6 +128,7 @@
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', active);
     cancelAnimationFrame(frame);
+    release();
     if (active) {
       aim();
       frame = requestAnimationFrame(loop);
