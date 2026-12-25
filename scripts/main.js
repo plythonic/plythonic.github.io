@@ -102,7 +102,18 @@ if (toTopBtn) {
 document.getElementById('themeBtn').addEventListener('click', () => {
   const root = document.documentElement;
   const light = root.dataset.theme !== 'light';
-  if (light) root.dataset.theme = 'light';
-  else delete root.dataset.theme;
+  const swap = () => {
+    if (light) root.dataset.theme = 'light';
+    else delete root.dataset.theme;
+    root.offsetHeight;
+  };
+  const done = () => root.classList.remove('theme-switch');
+  root.classList.add('theme-switch');
+  if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.startViewTransition(swap).finished.finally(done);
+  } else {
+    swap();
+    requestAnimationFrame(() => requestAnimationFrame(done));
+  }
   try { localStorage.setItem('plython-theme', light ? 'light' : 'dark'); } catch (e) { }
 });
