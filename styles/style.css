@@ -999,3 +999,6 @@ footer .lang-btn{border-radius:999px;border-color:var(--line2)}
  .copy{font-size:12px}
 }
 @media (max-width:359px){.nav nav a:not(.btn){display:none}}
+
+.theme-switch *,.theme-switch *::before,.theme-switch *::after{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
