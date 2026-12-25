@@ -1065,3 +1065,12 @@ footer .lang-btn{border-radius:999px;border-color:var(--line2)}
 .fx-ghost{width:14px;height:18px;border-radius:7px 7px 2px 2px}
 @keyframes fx-pulse{from{scale:.85;opacity:.7}to{scale:1.15;opacity:1}}
 @media (prefers-reduced-motion:reduce){.fx-glow{animation:none}}
+
+.helper-ghost{position:relative}
+.helper-ghost.enter svg{animation:arrive 2s cubic-bezier(.3,.8,.3,1) both}
+.helper-ghost.enter::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #60a5fa;box-shadow:0 0 18px #3b82f6,inset 0 0 14px #bfdbfe;opacity:0;pointer-events:none;animation:arrive-ring .9s .7s ease-out}
+.helper.talk .helper-bubble{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes arrive{0%{translate:0 130px;scale:.2;opacity:0}40%{translate:0 -38px;scale:1.2;opacity:1}55%{translate:0 6px;scale:1.15 .88}68%{translate:0 -10px;scale:.95 1.07;rotate:0deg}78%{rotate:-14deg}88%{rotate:12deg}100%{translate:0 0;scale:1;rotate:0deg}}
+@keyframes arrive-ring{from{opacity:1;scale:.3}to{opacity:0;scale:2.2}}
+@keyframes pop{from{scale:.6;translate:0 14px}to{scale:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.helper-ghost.enter svg,.helper-ghost.enter::after,.helper.talk .helper-bubble{animation:none}}
