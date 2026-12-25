@@ -14,7 +14,7 @@
   let x = innerWidth * .75, y = innerHeight * .6;
   let vx = 0, vy = 0, tx = x, ty = y, mx = -999, my = -999, lean = 0, frame = 0;
 
-  let phase = 'free', since = 0, cool = 0, ox = 0, oy = 0, drag = false, fx = null, spawn = 0, big = 1;
+  let phase = 'free', since = 0, cool = 0, ox = 0, oy = 0, fx = null, spawn = 0, big = 1;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const colors = ['#bfdbfe', '#60a5fa', '#3b82f6'];
 
@@ -73,18 +73,13 @@
     const gap = Math.hypot(x - hx - ox, y - hy - oy);
     let gx = 0, gy = 0, size = 1;
 
-    if (phase === 'pull' && drag && gap > 220) {
-      phase = 'free';
-      mood(buddy, phase);
-      emit('split');
-    }
     if (phase === 'free' && now > cool && gap < 180) {
       phase = 'pull';
       mood(buddy, phase);
       emit(phase);
     }
     if (phase === 'pull') {
-      const cx = drag ? x : (x + hx + ox) / 2, cy = drag ? y : (y + hy + oy) / 2;
+      const cx = (x + hx + ox) / 2, cy = (y + hy + oy) / 2;
       x += (cx - x) * .05;
       y += (cy - y) * .05;
       gx = cx - hx;
@@ -101,7 +96,6 @@
     } else if (phase === 'merge') {
       gx = x - hx;
       gy = y - hy;
-      vx = vy = 0;
       size = 1.9 + Math.sin((now - since) / 90) * .06;
       x += (Math.max(100, Math.min(innerWidth - 100, x)) - x) * .15;
       y += (Math.max(120, Math.min(innerHeight - 120, y)) - y) * .15;
@@ -113,7 +107,6 @@
       if (now - since > 2400) {
         glow(false);
         burst(x, y, 18);
-        drag = false;
         phase = 'free';
         cool = now + 8000;
         vx = 6;
@@ -138,7 +131,6 @@
     const buddy = document.querySelector('.helper-ghost');
     if (phase !== 'free') emit('split');
     phase = 'free';
-    drag = false;
     glow(false);
     ox = oy = 0;
     if (!buddy) return;
@@ -157,11 +149,13 @@
     const dx = tx - x, dy = ty - y, dist = Math.hypot(dx, dy) || 1;
     if (dist < 50) aim();
     const push = .04;
-    vx += dx / dist * push;
-    vy += dy / dist * push;
+    if (phase !== 'merge') {
+      vx += dx / dist * push;
+      vy += dy / dist * push;
+    }
 
     const ex = x - mx, ey = y - my, near = Math.hypot(ex, ey) || 1;
-    if (near < 140 && phase === 'free') {
+    if (near < (phase === 'merge' ? 200 : 140) && phase !== 'pull') {
       vx += ex / near * .35;
       vy += ey / near * .35;
     }
@@ -170,12 +164,6 @@
     vy *= .96;
     x = Math.max(45, Math.min(innerWidth - 45, x + vx));
     y = Math.max(65, Math.min(innerHeight - 65, y + vy));
-
-    if (drag) {
-      x = mx;
-      y = my;
-      vx = vy = 0;
-    }
 
     const size = meet(now);
 
@@ -205,17 +193,6 @@
     }
     try { localStorage.setItem('plython-pet', active ? 'on' : 'off'); } catch (e) { }
   };
-
-  body.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    drag = true;
-    cool = 0;
-    mx = e.clientX;
-    my = e.clientY;
-  });
-  const drop = () => { drag = false; };
-  document.addEventListener('pointerup', drop);
-  document.addEventListener('pointercancel', drop);
 
   btn.addEventListener('click', () => set(!pet.classList.contains('on')));
   document.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
