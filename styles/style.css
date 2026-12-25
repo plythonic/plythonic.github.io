@@ -1030,3 +1030,9 @@ footer .lang-btn{border-radius:999px;border-color:var(--line2)}
 :root[data-theme="light"] .pet{filter:drop-shadow(0 0 6px rgba(29,78,216,.45)) saturate(1.3)}
 .pet-btn.active{border-color:#3b82f6;color:#60a5fa;box-shadow:0 0 14px rgba(59,130,246,.6)}
 @media (max-width:420px){.nav .theme-btn{width:28px;height:28px}.nav .nav-tools{gap:4px}.nav nav{gap:7px;font-size:11px}.pet{scale:.75}}
+
+@media (min-width:901px){
+.feat-grid .feat:nth-child(n){display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;align-content:start;align-items:center;column-gap:14px;row-gap:16px}
+.feat-grid .feat:nth-child(n) h3{grid-column:2;grid-row:1;margin:0}
+.feat-grid .feat:nth-child(n) p{grid-column:1/-1;grid-row:2;align-self:start;margin:0}
+}
