@@ -162,8 +162,8 @@
 
     const ex = x - mx, ey = y - my, near = Math.hypot(ex, ey) || 1;
     if (near < 140 && phase === 'free') {
-      vx *= .85;
-      vy *= .85;
+      vx += ex / near * .35;
+      vy += ey / near * .35;
     }
 
     vx *= .96;
